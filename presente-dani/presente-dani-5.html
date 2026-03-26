@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Dani ❤️ Com Amor</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --vibrant-pink: #d81b60; 
+            --box-bg: rgba(255, 255, 255, 0.4); /* TRANSPARÊNCIA CRISTALINA (era 0.9) */
+            --white: #ffffff;
+            --gold: #f59e0b;
+            --font-main: 'Poppins', sans-serif;
+            --font-title: 'Pacifico', cursive;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            color: #333;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffc3a0 100%);
+            background-size: 200% 200%;
+            animation: gradientBGPink 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes gradientBGPink {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animação de fundo (totalmente nítida agora) */
+        #bg-particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+        .particle {
+            position: absolute; font-size: 24px; bottom: -50px;
+            animation: floatUp linear infinite; opacity: 0.9;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.9; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+
+        .container {
+            background-color: var(--box-bg); padding: 40px;
+            border-radius: 30px; box-shadow: 0 20px 50px rgba(216, 27, 96, 0.3);
+            width: 100%; max-width: 1000px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+            position: relative; z-index: 10;
+            /* REMOVIDO O BACKDROP-FILTER BLUR AQUI */
+        }
+
+        header { grid-column: 1 / -1; text-align: center; margin-bottom: 10px; }
+        header h1 { font-family: var(--font-title); color: var(--vibrant-pink); font-size: 3.5em; text-shadow: 1px 1px 3px rgba(0,0,0,0.1);}
+
+        /* Fases (Caça ao Tesouro) */
+        .treasure-hunt {
+            background-color: rgba(255, 255, 255, 0.85); padding: 30px; 
+            border-radius: 20px; text-align: center;
+            box-shadow: inset 0 0 15px rgba(216, 27, 96, 0.1);
+            border: 2px dashed #ff9a9e; min-height: 250px;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        
+        .fase { display: none; animation: fadeIn 0.5s; }
+        .fase.ativa { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .senha-box { margin: 20px 0; }
+        .senha-box input {
+            border: 2px solid #ff9a9e; outline: none; padding: 12px;
+            font-size: 1.1em; text-align: center; width: 80%; max-width: 250px;
+            border-radius: 30px; font-family: var(--font-main);
+        }
+
+        button {
+            background: linear-gradient(45deg, #d81b60, #ff4081); color: var(--white);
+            border: none; padding: 12px 30px; border-radius: 30px;
+            font-size: 1.1em; font-weight: 700; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4); transition: all 0.3s ease; margin-top: 10px;
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(216, 27, 96, 0.6); }
+
+        /* Botões de Múltipla Escolha */
+        .btn-opcao {
+            background: #fff; color: var(--vibrant-pink);
+            border: 2px solid var(--vibrant-pink); padding: 10px 20px;
+            margin: 5px; font-size: 1em; width: 100%; max-width: 280px;
+        }
+        .btn-opcao:hover { background: var(--vibrant-pink); color: #fff; transform: none; box-shadow: none; }
+        
+        .btn-dica {
+            background: #ffe4e6; color: #d81b60; border: none; padding: 8px 15px;
+            font-size: 0.9em; margin: 10px 0; box-shadow: none;
+        }
+        .btn-dica:hover { background: #fecdd3; transform: none; box-shadow: none;}
+
+        .erro-msg { color: #dc2626; display: none; margin-top: 15px; font-weight: bold; }
+
+        /* --- ANIMAÇÕES DO VALE --- */
+        @keyframes efeitoMola {
+            0% { transform: scale(0); opacity: 0; }
+            40% { transform: scale(1.1); opacity: 1; }
+            60% { transform: scale(0.9); }
+            80% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes goldenGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 0 50px rgba(245, 158, 11, 0.8); }
+        }
+
+        /* --- O NOVO VALE IMPONENTE (Aparece sozinho no final) --- */
+        .vale-presente {
+            display: none; padding: 50px; 
+            border: 6px solid var(--gold); border-radius: 20px; 
+            background: linear-gradient(135deg, #fff5f8 0%, var(--white) 100%);
+            position: relative; overflow: hidden; z-index: 1;
+            text-align: center;
+            outline: 3px solid var(--vibrant-pink); /* Moldura dupla Dourada e Rosa */
+            outline-offset: -10px;
+        }
+        
+        .vale-presente.ativo {
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            animation: efeitoMola 0.8s ease-out forwards, goldenGlow 2s infinite 0.8s; /* Brilho dourado pulsando no final */
+            grid-column: 1 / -1; /* Ocupa as duas colunas no final */
+        }
+
+        /* Marca d'água refinada */
+        .vale-presente::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/1068/1068693.png'); 
+            background-size: 40%; background-position: center; background-repeat: no-repeat;
+            opacity: 0.05; z-index: -1; 
+        }
+
+        /* Títulos e textos dentro do Vale */
+        .vale-presente h2 {
+            font-family: var(--font-title); color: var(--gold); font-size: 4em;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2), 0 0 10px rgba(245, 158, 11, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .vale-presente p {
+            font-size: 1.3em; margin-bottom: 20px; font-weight: 600; line-height: 1.6;
+        }
+
+        /* Botão do Presente Pulsando */
+        @keyframes pulseGlow {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 27, 96, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(216, 27, 96, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 27, 96, 0); }
+        }
+        .btn-animado { animation: pulseGlow 1.5s infinite; }
+
+        /* Mural com 7 Fotos - Atualizado */
+        .mural-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .photo-frame {
+            background-color: var(--white); padding: 10px 10px 20px 10px;
+            border-radius: 5px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s; text-align: center;
+        }
+        .photo-frame:hover { transform: scale(1.05) !important; z-index: 2; position: relative;}
+        
+        .photo-frame img {
+            width: 100%; border-radius: 3px; /* Garante que as fotos fiquem perfeitas */
+        }
+        
+        /* Centraliza e destaca as fotos ímpares */
+        .photo-frame.foto-5, .photo-frame.foto-7 {
+            grid-column: 1 / -1; 
+            width: 70%; 
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            header h1 { font-size: 2.5em; }
+            .photo-frame.foto-5, .photo-frame.foto-7 { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-particles"></div>
+
+    <div class="container">
+        <header>
+            <h1>Para Dani, com Amor ❤️</h1>
+        </header>
+
+        <div class="left-col" id="coluna-desafio">
+            
+            <div id="intro-historia" style="margin-bottom: 25px; text-align: center; background: rgba(255, 255, 255, 0.6); padding: 15px; border-radius: 15px;">
+                <h3 style="color: #d81b60; margin-bottom: 5px; font-family: 'Pacifico', cursive; font-size: 1.8em;">Nossa História</h3>
+                <p style="font-size: 1em;">Uma breve viagem pelo tempo relembrando os nossos melhores momentos, as maiores risadas e o início de tudo o que ainda vamos viver juntos.</p>
+            </div>
+
+            <div class="treasure-hunt" id="caixa-desafio">
+                
+                <div id="fase1" class="fase ativa">
+                    <h3 style="color: #d81b60; font-size: 1.5em; margin-bottom: 15px;">🧩 Pista 1</h3>
+                    <p style="font-size: 1.1em; margin-bottom: 10px;">Para começar: qual foi a marca de sorvete que eu usei de desculpa pra puxar assunto?</p>
+                    <div class="senha-box">
+                        <input type="text" id="senha1" placeholder="Digite aqui...">
+                    </div>
+                    <button onclick="verificarSenha('senha1', 'skimoni', 'fase1', 'fase2')">Avançar 💘</button>
+                    <p id="erro-fase1" class="erro-msg">Ops! Resposta incorreta.</p>
+                </div>
+
+                <div id="fase2" class="fase">
+                    <h3 style="color: #d81b60; font-size: 1.5em; margin-bottom: 15px;">🧩 Pista 2</h3>
+                    <p style="font-size: 1.1em;">Boa! E o nosso primeiro beijo de verdade... foi no Grano Doc ou em outro lugar?</p>
+                    
+                    <div id="botoes-fase2" style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 20px;">
+                        <button class="btn-opcao" onclick="mostrarErro('erro-fase2')">No Grano Doc</button>
+                        <button class="btn-opcao" onclick="mostrarInputFase2()">Em outro lugar</button>
+                    </div>
+
+                    <div id="input-fase2" style="display: none; margin-top: 20px;">
+                        <p style="font-size: 1em; color: #d81b60; margin-bottom: 10px; font-weight: bold;">E onde foi então?</p>
+                        <div class="senha-box">
+                            <input type="text" id="senha2" placeholder="Digite a resposta...">
+                        </div>
+                        <button onclick="verificarSenha('senha2', 'carro', 'fase2', 'fase3')">Confirmar 💘</button>
+                    </div>
+
+                    <p id="erro-fase2" class="erro-msg">Hum, tem certeza? Puxe pela memória!</p>
+                </div>
+
+                <div id="fase3" class="fase">
+                    <h3 style="color: #d81b60; font-size: 1.5em; margin-bottom: 15px;">🧩 Pista 3</h3>
+                    <p style="font-size: 1.1em;">Isso aí! E qual o destino da nossa primeira viagem juntos?</p>
+                    
+                    <button class="btn-dica" onclick="document.getElementById('texto-dica').style.display = 'block'">💡 Pegar uma dica</button>
+                    <p id="texto-dica" style="display:none; color: #d81b60; font-size: 0.9em; font-weight: bold; margin-top: 5px;">não tem dica</p>
+                    
+                    <div class="senha-box">
+                        <input type="text" id="senha3" placeholder="Digite o destino...">
+                    </div>
+                    <button onclick="verificarSenha('senha3', 'ibitipoca', 'fase3', 'fase4')">Avançar 💘</button>
+                    <p id="erro-fase3" class="erro-msg">Destino incorreto!</p>
+                </div>
+
+                <div id="fase4" class="fase">
+                    <h3 style="color: #d81b60; font-size: 1.5em; margin-bottom: 15px;">🧩 Pista Final</h3>
+                    <p style="font-size: 1.1em; margin-bottom: 15px; font-weight: 600;">Qual das nossas viagens vc mais gostou?</p>
+                    <p style="font-size: 0.9em; color: #d81b60; margin-bottom: 15px;"><em>(Escolha com cuidado, pois se você errar não irá descobrir seu presente!)</em></p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                        <button class="btn-opcao" onclick="avancarFase('fase4', 'fase-pre-video')">Ibitipoca (última vez)</button>
+                        <button class="btn-opcao" onclick="avancarFase('fase4', 'fase-pre-video')">São Lourenço</button>
+                        <button class="btn-opcao" onclick="avancarFase('fase4', 'fase-pre-video')">São Paulo</button>
+                        <button class="btn-opcao" onclick="avancarFase('fase4', 'fase-pre-video')">Paraty</button>
+                    </div>
+                </div>
+
+                <div id="fase-pre-video" class="fase">
+                    
+                    <h3 id="titulo-parabens" style="color: #d81b60; font-size: 1.8em; margin-bottom: 10px;">🎉 Parabéns, meu amor!</h3>
+                    
+                    <div id="texto-antes-video">
+                        <p style="font-size: 1.1em; margin-bottom: 20px; font-weight: bold; color: #d81b60;">Mas antes de descobrir seu presente...</p>
+                        <button onclick="mostrarVideo()">Avançar ➡️</button>
+                    </div>
+
+                    <div id="area-video" style="display: none; margin-top: 15px;">
+                        
+                        <video id="meu-video" width="100%" controls style="border-radius: 10px; border: 3px solid #ff9a9e;" onended="liberarBotaoPresente()">
+                            <source src="nosso-video.mp4" type="video/mp4">
+                        </video>
+                        <p style="font-size: 0.8em; color: #888; margin-top: 5px;">(Assista até o fim para liberar a surpresa!)</p>
+                        
+                        <button id="btn-presente" class="btn-animado" style="display: none; margin-top: 20px; width: 100%;" onclick="mostrarCerteza()">Presente 🎁✨</button>
+                    </div>
+
+                    <div id="area-certeza" style="display: none; margin-top: 20px; padding: 15px; background: #fff; border-radius: 15px; border: 2px solid #d81b60;">
+                        <p style="font-size: 1.3em; color: #d81b60; font-weight: bold; margin-bottom: 15px;">Você tem certeza?</p>
+                        <button onclick="revelarVale()">Sim, eu quero! 😍</button>
+                    </div>
+
+                </div> </div>
+        </div>
+
+        <div class="right-col" id="coluna-fotos">
+            <h3 style="color: #d81b60; text-align: center; margin-bottom: 20px; font-size: 1.4em;">Mural de Lembranças</h3>
+            <div class="mural-fotos">
+                <div class="photo-frame" style="transform: rotate(-3deg);">
+                    <img src="foto1.jpeg" alt="Lembrança 1">
+                </div>
+                <div class="photo-frame" style="transform: rotate(4deg);">
+                    <img src="foto2.jpeg" alt="Lembrança 2">
+                </div>
+                <div class="photo-frame" style="transform: rotate(-2deg);">
+                    <img src="foto3.jpeg" alt="Lembrança 3">
+                </div>
+                <div class="photo-frame" style="transform: rotate(3deg);">
+                    <img src="foto4.jpeg" alt="Lembrança 4">
+                </div>
+                <div class="photo-frame foto-5" style="transform: rotate(-1deg);">
+                    <img src="foto5.jpeg" alt="Lembrança 5">
+                </div>
+                <div class="photo-frame" style="transform: rotate(-3deg);">
+                    <img src="foto6.jpeg" alt="Lembrança 6">
+                </div>
+                <div class="photo-frame foto-7" style="transform: rotate(2deg);">
+                    <img src="foto7.jpeg" alt="Lembrança 7">
+                </div>
+            </div>
+        </div>
+
+        <div id="vale-presente" class="vale-presente">
+            <h2>Vale Presente! 🕶️</h2>
+            <p>Este vale te dá direito a um <strong>Óculos de Sol</strong> novinho para as nossas próximas viagens!</p>
+            <p style="color: #d81b60; font-weight: bold;">Te amo, mesmo você sendo porquinha ❤️🐽</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Animação de Partículas
+        const emojis = ['👼', '💘', '💖', '✨', '💕'];
+        function createParticle() {
+            const bg = document.getElementById('bg-particles');
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            particle.style.left = Math.random() * 100 + "vw";
+            particle.style.animationDuration = (Math.random() * 6 + 6) + "s";
+            particle.style.fontSize = (Math.random() * 15 + 15) + "px";
+            bg.appendChild(particle);
+            setTimeout(() => particle.remove(), 12000);
+        }
+        setInterval(createParticle, 500);
+
+        // Verifica Senhas de Texto
+        function verificarSenha(inputId, senhaCorreta, faseAtualId, proximaFaseId) {
+            const input = document.getElementById(inputId);
+            const inputVal = input.value.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, "");
+            const erroMsg = document.getElementById('erro-' + faseAtualId);
+
+            if (inputVal.includes(senhaCorreta) && inputVal !== "") {
+                avancarFase(faseAtualId, proximaFaseId);
+                input.value = ""; 
+            } else {
+                mostrarErro('erro-' + faseAtualId);
+            }
+        }
+
+        // Mostrar o campo de input na Fase 2
+        function mostrarInputFase2() {
+            document.getElementById('botoes-fase2').style.display = 'none';
+            document.getElementById('input-fase2').style.display = 'block';
+            document.getElementById('erro-fase2').style.display = 'none';
+        }
+
+        // Avançar de Fase Visualmente
+        function avancarFase(faseAtualId, proximaFaseId) {
+            document.getElementById(faseAtualId).classList.remove('ativa');
+            document.getElementById(proximaFaseId).classList.add('ativa');
+            const erros = document.querySelectorAll('.erro-msg');
+            erros.forEach(erro => erro.style.display = 'none');
+        }
+
+        function mostrarErro(erroId) {
+            document.getElementById(erroId).style.display = "block";
+            const caixa = document.getElementById("caixa-desafio");
+            caixa.style.transform = "translateX(-10px)";
+            setTimeout(() => caixa.style.transform = "translateX(10px)", 100);
+            setTimeout(() => caixa.style.transform = "translateX(-10px)", 200);
+            setTimeout(() => caixa.style.transform = "translateX(0)", 300);
+        }
+
+        // --- SEQUÊNCIA FINAL (VÍDEO E PRESENTE) ---
+        
+        // 1. Clicou em "Avançar" -> Mostra o Vídeo
+        function mostrarVideo() {
+            document.getElementById('texto-antes-video').style.display = 'none';
+            document.getElementById('area-video').style.display = 'block';
+        }
+
+        // 2. O vídeo acabou -> Aparece o Botão do Presente
+        function liberarBotaoPresente() {
+            document.getElementById('btn-presente').style.display = 'inline-block';
+        }
+
+        // 3. Clicou no Presente -> Mostra a pergunta "Você tem certeza?"
+        function mostrarCerteza() {
+            document.getElementById('btn-presente').style.display = 'none';
+            document.getElementById('area-certeza').style.display = 'block';
+        }
+
+        // 4. REVELAR O VALE - NOVA LÓGICA
+        function revelarVale() {
+            // Esconde TUDO o que não é o Vale
+            document.getElementById('intro-historia').style.display = 'none'; // Esconde a introdução de texto
+            document.getElementById('caixa-desafio').style.display = 'none'; // Esconde o quadro das pistas inteiro
+            document.getElementById('area-video').style.display = 'none'; // Esconde o vídeo
+            document.getElementById('coluna-fotos').style.display = 'none'; // Esconde o mural de fotos
+            document.querySelector('header').style.display = 'none'; // Esconde o título do site principal
+            
+            // Mostra o Vale com Animação Toin Toin e Brilho Dourado
+            const vale = document.getElementById('vale-presente');
+            vale.classList.add('ativo'); 
+        }
+    </script>
+</body>
+</html>
